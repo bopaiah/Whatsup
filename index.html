@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9345644028025149"
+		crossorigin="anonymous"></script>
+	<meta name="author" content="Bopaiah Mekerira">
+	<!-- Responsive -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+	<!-- Title -->
+	<title>Whatsup</title>
+	<meta name="description"
+		content="Send WhatsApp location or messages to Courier Delivery, Cabbies, Friends of Friends.... Tired of saving strangers number in your contact to send WhatsApp messages? Try this. Send WhatsApp messages without saving the phone number in your contact." />
+
+	<!-- Meta Tags required for
+		Progressive Web App -->
+	<meta name="apple-mobile-web-app-status-bar" content="#aa7700">
+	<meta name="theme-color" content="black">
+
+	<!-- Manifest File link -->
+	<link rel="manifest" href="manifest.json">
+	<link rel="stylesheet" href="whatsup.css">
+	<script src="bopsutils.js"></script>
+</head>
+
+<body>
+	<img src="images/icon-128.png"><br>Open number in WhatsApp<p>
+	<form id="MyForm">
+		<label for="number">Enter number:</label><br>
+		<input type="tel" id="number" name="number" class="phonenumber-input" value="+91" minlength="10"><br>
+		<input type="submit" class="submit-button" value="Open in WhatsApp">
+	</form>
+	<p>
+	<div id="ispwa"></div>
+	</p>
+
+	<script type="text/javascript">
+		document.getElementById('MyForm').onsubmit = function () {
+			var number = document.getElementById('number').value.trim();
+			if (number.startsWith('+91')) {
+				var secondPlusIndex = number.indexOf('+', 1);
+				if (secondPlusIndex !== -1) {
+					number = number.substring(secondPlusIndex);
+				}
+			}
+			number = number.replace(/\s+/g, '');
+			window.location.href = 'http://wa.me/' + number;
+			return false; // prevent form from submitting normally
+		}
+		checkVersion("1.1"); //checks version from data.json
+	</script>
+
+	<script> //PWA service worker
+		window.addEventListener('load', () => {
+			registerSW();
+		});
+		// Register the Service Worker
+		async function registerSW() {
+			if ('serviceWorker' in navigator) {
+				try {
+					await navigator
+						.serviceWorker
+						.register('serviceworker.js');
+				}
+				catch (e) {
+					console.log('SW registration failed');
+				}
+			}
+		}
+	</script>
+</body>
+
+</html>
